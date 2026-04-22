@@ -10,7 +10,8 @@ import {
   Table as TableIcon,
   Zap,
   Globe,
-  Settings
+  Settings,
+  LayoutDashboard
 } from 'lucide-react';
 import { SD_TOPICS, Topic } from './data/sd_content';
 import { MM_TOPICS } from './data/mm_content';
