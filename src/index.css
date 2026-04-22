@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap');
+
+:root {
+  /* Colors - Starbucks Tiers */
+  --sb-green: #006241;
+  --sb-accent: #00754A;
+  --sb-house: #1E3932;
+  --sb-uplift: #2b5148;
+  --sb-light: #d4e9e2;
+  
+  /* Accent Colors */
+  --sb-gold: #cba258;
+  --sb-gold-light: #dfc49d;
+  --sb-gold-lightest: #faf6ee;
+
+  /* Surfaces */
+  --sb-white: #ffffff;
+  --sb-neutral-warm: #f2f0eb; /* Primary Page Canvas */
+  --sb-ceramic: #edebe9;
+  --sb-neutral-cool: #f9f9f9;
+  
+  /* Text */
+  --sb-text-black: rgba(0, 0, 0, 0.87);
+  --sb-text-black-soft: rgba(0, 0, 0, 0.58);
+  --sb-text-white: #ffffff;
+  --sb-text-white-soft: rgba(255, 255, 255, 0.70);
+  
+  /* Spacing */
+  --space-1: 0.4rem;
+  --space-2: 0.8rem;
+  --space-3: 1.6rem;
+  --space-4: 2.4rem;
+  --space-5: 3.2rem;
+  --space-6: 4rem;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-script: 'Kalam', cursive;
+  --tracking-tight: -0.01em;
+
+  /* Shadows */
+  --shadow-card: 0 0 0.5px rgba(0,0,0,0.14), 0 1px 1px rgba(0,0,0,0.24);
+  --shadow-nav: 0 1px 3px rgba(0,0,0,0.1), 0 2px 2px rgba(0,0,0,0.06), 0 0 2px rgba(0,0,0,0.07);
+  --shadow-frap: 0 0 6px rgba(0,0,0,0.24), 0 8px 12px rgba(0,0,0,0.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--sb-text-black);
+  background-color: var(--sb-neutral-warm);
+  letter-spacing: var(--tracking-tight);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3 {
+  letter-spacing: var(--tracking-tight);
+  color: var(--sb-text-black);
+}
+
+.title-serif {
+  font-family: var(--font-serif);
+}
+
+/* Components */
+.sb-card {
+  background: var(--sb-white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  padding: var(--space-4);
+  transition: transform 0.2s ease;
+}
+
+.btn-sb-primary {
+  background-color: var(--sb-accent);
+  color: var(--sb-white);
+  border: 1px solid var(--sb-accent);
+  border-radius: 50px;
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-sb-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-sb-outline {
+  background-color: transparent;
+  color: var(--sb-accent);
+  border: 1px solid var(--sb-accent);
+  border-radius: 50px;
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sb-outline:active {
+  transform: scale(0.95);
+}
+
+.btn-sb-white {
+  background-color: var(--sb-white);
+  color: var(--sb-accent);
+  border: 1px solid var(--sb-white);
+  border-radius: 50px;
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sb-white:active {
+  transform: scale(0.95);
+}
+
+.frap-button {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background-color: var(--sb-accent);
+  color: var(--sb-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-frap);
+  position: fixed;
+  bottom: 2.4rem;
+  right: 2.4rem;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.frap-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 6px rgba(0,0,0,0.24);
+}
+
+.feature-band {
+  background-color: var(--sb-house);
+  color: var(--sb-white);
+  padding: var(--space-6) var(--space-4);
+  width: 100%;
+}
+
+.rewards-status {
+  border: 1px solid var(--sb-gold);
+  color: var(--sb-gold);
+  border-radius: 50px;
+  padding: 0.4rem 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+/* Animations */
+.animate-sb-fade {
+  animation: sbFade 0.3s ease-in forwards;
+}
+
+@keyframes sbFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
